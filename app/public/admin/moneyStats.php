@@ -104,6 +104,7 @@ SELECT $pgSelDates ,
     COUNT(`UID`) AS `Count`,
     SUM(`GrossAmount`) AS `Income`
   FROM `wtkRevenue`
+ WHERE `PaymentStatus` <> 'failed'
 GROUP BY $pgGroupBy
 ORDER BY $pgOrderBy DESC LIMIT :Limit
 SQLVAR;
@@ -113,6 +114,7 @@ SELECT $pgSelDates ,
     COUNT(`UID`) AS `Count`,
     FORMAT(SUM(`GrossAmount`),2) AS `Income`
   FROM `wtkRevenue`
+ WHERE `PaymentStatus` <> 'failed'
 GROUP BY $pgGroupBy
 ORDER BY $pgOrderBy DESC LIMIT :Limit
 SQLVAR;
@@ -183,6 +185,7 @@ if ($gloDriver1 == 'pgsql'):
       FROM `wtkRevenue` r
         INNER JOIN `wtkEcommerce` e ON e.`UID` = r.`EcomUID`
       $pgDateFilter
+      AND r.`PaymentStatus` <> 'failed'
     GROUP BY e.`PaymentProvider`
     ORDER BY e.`PaymentProvider` DESC LIMIT :Limit
 SQLVAR;
@@ -193,6 +196,7 @@ SELECT e.`PaymentProvider`, FORMAT(COUNT(r.`UID`),0) AS `Count`,
   FROM `wtkRevenue` r
     INNER JOIN `wtkEcommerce` e ON e.`UID` = r.`EcomUID`
   $pgDateFilter
+  AND r.`PaymentStatus` <> 'failed'
 GROUP BY e.`PaymentProvider`
 ORDER BY e.`PaymentProvider` DESC LIMIT :Limit
 SQLVAR;
@@ -232,7 +236,7 @@ $pgHtm =<<<htmVAR
                             <label class="active" for="EndDate">To End Date</label>
                         </div>
                         <div class="input-field col m1 s2">
-                            <button onclick="Javascript:revenueRptFilter();" id="wtkFilterBtn" type="button" class="btn waves-effect waves-light"><i class="material-icons">search</i></button>
+                            <button onclick="moneyStatsRptFilter();" id="wtkFilterBtn" type="button" class="btn waves-effect waves-light"><i class="material-icons">search</i></button>
                         </div>
                     </div>
                 </form>
@@ -243,6 +247,7 @@ $pgHtm =<<<htmVAR
                     </div>
                     <div class="col m6 s12">
                         $pgPhoneBR<h3>&nbsp;Payment Provider</h3>
+                        <p>excludes &ldquo;failed&rdquo; payments</p>
                         <span id="provChartSPAN">$pgProviderChart</span>
                     </div>
                 </div>
@@ -255,6 +260,7 @@ $pgHtm =<<<htmVAR
         <div class="card" style="min-height: 774px;">
             <div id="dwmyChart" class="card-content">
                 <h3>Income Earned $pgTitle</h3>
+                <p>excludes &ldquo;failed&rdquo; payments</p>
                 <p>$pgMsg</p>
                 $pgTabBar
                 $pgChart

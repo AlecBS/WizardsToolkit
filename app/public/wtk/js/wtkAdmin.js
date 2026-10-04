@@ -41,8 +41,7 @@ function showHideLinkOptions(){
     }
 }
 
-// moneyStats
-function revenueRptFilter(){
+function moneyStatsRptFilter(){
     let fncFormData = $('#dateRngForm').serialize();
     fncFormData = fncFormData + '&apiKey=' + pgApiKey;
     $('#payChartSPAN').text('');
@@ -65,6 +64,105 @@ function revenueRptFilter(){
         }
     })
     $('#payFilterMsg').html('&nbsp;');
+}
+
+function moneyHistoryRptFilter(){
+    waitLoad('on');
+    let fncDone = 0;
+    let fncToDo = 4;
+    $('#qtrChartSPAN').text('');
+    $('#revenueChartSPAN').text('');
+    $.ajax({
+        type: "POST",
+        url: '/admin/moneyHistory.php',
+        data: { apiKey: pgApiKey, TableID: 'wtkRpt2'},
+        success: function(data) {
+            fncDone ++;
+            $('#revenueChartSPAN').html(data);
+            let fncRefundsLastYear = parseFloat($('#wtkTotalRefundsLastYear').text().replace(',', ''));
+            let fncRefundsCurrentYear = parseFloat($('#wtkTotalRefundsCurrentYear').text().replace(',', ''));
+            let fncResult = (fncRefundsLastYear - fncRefundsCurrentYear);
+            let fncFormattedResult = fncResult.toLocaleString('en-US', {maximumFractionDigits: 2});
+            if (fncRefundsCurrentYear < fncRefundsLastYear){
+                $('#refundGoodDifAmt').text(fncFormattedResult);
+                $('#refundGoodNews').removeClass('hide');
+            } else {
+                let fncBadResult = (fncRefundsCurrentYear - fncRefundsLastYear);
+                if (fncBadResult != 0) {
+                    let fncBadFormattedResult = fncBadResult.toLocaleString('en-US', {maximumFractionDigits: 2});
+                    $('#refundBadDifAmt').text(fncBadFormattedResult);
+                    $('#refundBadNews').removeClass('hide');
+                }
+            }
+            let fncIncomeLastYear = parseFloat($('#wtkTotalIncomeLastYear').text().replace(/,/g, ''));
+            let fncIncomeCurrentYear = parseFloat($('#wtkTotalIncomeCurrentYear').text().replace(/,/g, ''));
+            let fncIncResult = (fncIncomeCurrentYear - fncIncomeLastYear);
+            let fncIncFormattedResult = fncIncResult.toLocaleString('en-US', {maximumFractionDigits: 2});
+            if (fncIncomeCurrentYear > fncIncomeLastYear){
+                $('#incomeGoodDifAmt').text(fncIncFormattedResult);
+                $('#incomeGoodNews').removeClass('hide');
+            } else {
+                fncIncResult = (fncIncomeLastYear - fncIncomeCurrentYear);
+                if (fncIncResult != 0) {
+                    fncIncFormattedResult = fncIncResult.toLocaleString('en-US', {maximumFractionDigits: 2});
+                    $('#incomeBadDifAmt').text(fncIncFormattedResult);
+                    $('#incomeBadNews').removeClass('hide');
+                }
+            }
+
+            if (fncToDo == fncDone){
+                $('#rptsRow').removeClass('hide');
+                let fncTabs = document.querySelectorAll('.tabs');
+                let fncTmp = M.Tabs.init(fncTabs); // it is critical this is only done after all have loaded
+                waitLoad('off');
+            }
+        }
+    })
+    $.ajax({
+        type: "POST",
+        url: '/admin/moneyHistory.php',
+        data: { apiKey: pgApiKey, TableID: 'wtkRpt1'},
+        success: function(data) {
+            fncDone ++;
+            $('#qtrChartSPAN').html(data);
+            if (fncToDo == fncDone){
+                $('#rptsRow').removeClass('hide');
+                let fncTabs = document.querySelectorAll('.tabs');
+                let fncTmp = M.Tabs.init(fncTabs); // it is critical this is only done after all have loaded
+                waitLoad('off');
+            }
+        }
+    })
+    $.ajax({
+        type: "POST",
+        url: '/admin/moneyHistory.php',
+        data: { apiKey: pgApiKey, TableID: 'wtkRpt3'},
+        success: function(data) {
+            fncDone ++;
+            $('#netChartSPAN').html(data);
+            if (fncToDo == fncDone){
+                $('#rptsRow').removeClass('hide');
+                let fncTabs = document.querySelectorAll('.tabs');
+                let fncTmp = M.Tabs.init(fncTabs); // it is critical this is only done after all have loaded
+                waitLoad('off');
+            }
+        }
+    })
+    $.ajax({
+        type: "POST",
+        url: '/admin/moneyHistory.php',
+        data: { apiKey: pgApiKey, TableID: 'wtkRpt4'},
+        success: function(data) {
+            fncDone ++;
+            $('#netQtrChartSPAN').html(data);
+            if (fncToDo == fncDone){
+                $('#rptsRow').removeClass('hide');
+                let fncTabs = document.querySelectorAll('.tabs');
+                let fncTmp = M.Tabs.init(fncTabs); // it is critical this is only done after all have loaded
+                waitLoad('off');
+            }
+        }
+    })
 }
 
 // promoPlanEdit
