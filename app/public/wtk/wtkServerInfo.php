@@ -210,7 +210,7 @@ $gloConfirmDelete       = 'N';
 $gloAddPlaceHolder    = true;  // When Mobile Phone AND Add Page, then hide Label and show PlaceHolder instead
 
 if ((isset($_REQUEST['Debug']) ? $_REQUEST['Debug'] : '') == 'Y' ):
-    error_reporting(E_ALL | E_STRICT);
+    error_reporting(E_ALL);
     ini_set('display_errors', 1);
 else:
     error_reporting(E_ERROR);

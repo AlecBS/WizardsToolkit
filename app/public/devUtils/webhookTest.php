@@ -11,7 +11,7 @@ After it calls the webhook check your results in the `wtkDebug` data table.
 
 Do not leave this on server after you are finished with testing.
 */
-error_reporting(E_ALL | E_STRICT);
+error_reporting(E_ALL);
 ini_set('display_errors', 1);
 $gloLoginRequired = false;
 require('wtk/wtkLogin.php');

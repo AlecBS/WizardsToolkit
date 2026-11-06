@@ -1,10 +1,12 @@
 services:
     wtk_db_mysql:
         platform: linux/amd64
-        image: mysql:8.3
+        # Upgrade to the supported MySQL 8.4 LTS release
+        image: mysql:8.4
         container_name: wtk_db_mysql
         restart: always
-        command: --default-authentication-plugin=mysql_native_password --secure-file-priv='/var/lib/mysql' --sql-mode='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+# 8.3 version:  command: --default-authentication-plugin=mysql_native_password --secure-file-priv='/var/lib/mysql' --sql-mode='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+        command: --mysql-native-password=ON --secure-file-priv='/var/lib/mysql' --sql-mode='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
         environment:
           MYSQL_ROOT_PASSWORD: 'LowCodeViaWTK'
           TZ: 'America/Phoenix'
@@ -14,8 +16,8 @@ services:
           - ./Mounts/mydata:/var/lib/mysql
     web:
         platform: linux/amd64
-        container_name: nginx_webserver
-        image: nginx:1.22.0-alpine
+        container_name: nginx_webserver13
+        image: nginx:1.30.6-alpine
         ports:
             - '80:80'
             - '443:443'
@@ -26,7 +28,7 @@ services:
             - ./app:/app
     php:
         platform: linux/amd64
-        container_name: wtk_php81
+        container_name: wtk_php84
         build:
             context: .
             dockerfile: PHP.Dockerfile
@@ -35,8 +37,8 @@ services:
         env_file:
             - ./phpMySQL.env
     phpmyadmin:
-        image: phpmyadmin
-        container_name: wtk_phpmyadmin
+        image: phpmyadmin:5.2.3
+        container_name: wtk_phpmyadmin523
         restart: always
         links:
             - wtk_db_mysql

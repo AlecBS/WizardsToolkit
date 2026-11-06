@@ -46,6 +46,30 @@ if (($gloLoginRequired == true) || (($gloSiteDesign == 'MPA') && ($pgApiKey != '
         if ($gloSiteDesign == 'MPA'):
             wtkSearchReplace("wtkLoginForm('')", "wtkLoginForm('','MPA')");
         endif;
+        if (isset($pgReady)):
+            if ($pgReady == 'register'):
+                wtkSearchReplace('id="loginPage" class="','id="loginPage" class="hide ');
+                wtkSearchReplace('id="registerPage" class="full-page hide','id="registerPage" class="full-page');
+            endif;
+        endif;
+        if ($gloDeviceType == 'phone'):
+            wtkSearchReplace('"width=device-width, initial-scale=1.0"','"width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no"');
+            wtkSearchReplace('id="loginPage" class="full-page valign-wrapper"','id="loginPage" class="white" style="height:100%"');
+            wtkSearchReplace('class="card b-shadow"','');
+            wtkSearchReplace('"bg-second"','""');
+            wtkSearchReplace('<form class="card-content">','<form class="container">');
+
+            wtkSearchReplace('id="forgotPW" class="hide full-page valign-wrapper"','id="forgotPW" class="hide"');
+            wtkSearchReplace('<div class="card-content"><p id="langForgotMsg">','<div class="container"><p id="langForgotMsg"><br>');
+
+            wtkSearchReplace('id="resetPWdiv" class="hide full-page valign-wrapper"','id="resetPWdiv" class="hide"');
+            wtkSearchReplace('<div class="card-content"><p id="langEmailMsg">','<div class="container"><p id="langEmailMsg"><br>');
+
+            wtkSearchReplace('id="registerPage" class="hide full-page valign-wrapper"','id="registerPage" class="hide"');
+            wtkSearchReplace('name="wtkRegisterForm" class="card-content">','name="wtkRegisterForm" class="container"><br>');
+        else:
+            wtkSearchReplace('id="loginPage" class="full-page valign-wrapper">','id="loginPage" class="full-page"><br>');
+        endif;
         wtkMergePage('', 'Login', _WTK_RootPATH . 'htm/login.htm');
     else:
         $pgLoginSQL =<<<SQLVAR

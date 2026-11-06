@@ -1,11 +1,11 @@
 <?PHP
-error_reporting(E_ALL | E_STRICT);
+error_reporting(E_ALL);
 ini_set('display_errors', 1);
 $gloSkipConnect = 'Y';
 $gloLoginRequired = false;
 define('_RootPATH', '../');
 require('../wtk/wtkLogin.php');
-error_reporting(E_ALL | E_STRICT);
+error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 $pgEmailsGoingTo = '<p>Since $gloDbConnection is set to "' . $gloDbConnection . '"';

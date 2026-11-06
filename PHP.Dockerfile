@@ -1,5 +1,5 @@
-# FROM php:7.4-fpm
-FROM php:8.1-fpm
+# Use the patched PHP 8.4 version to fix CVE-2026-109618 & CVE-2026-109619
+FROM php:8.4.27-fpm
 
 # make sure apt is up to date
 RUN apt-get update --fix-missing
@@ -23,4 +23,4 @@ RUN rm -rf /tmp/*
 COPY config/php.ini /usr/local/etc/php/
 
 # ioncube loader
-COPY config/ioncube_loader_lin_8.1.so /usr/local/ioncube/
+COPY config/ioncube_loader_lin_8.4.so /usr/local/ioncube/

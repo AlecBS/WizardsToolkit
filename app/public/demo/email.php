@@ -3,7 +3,7 @@ $gloLoginRequired = false;
 define('_RootPATH', '../');
 require('../wtk/wtkLogin.php');
 
-error_reporting(E_ALL | E_STRICT);
+error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 $gloTechSupport = 'alec.sherman@me.com';

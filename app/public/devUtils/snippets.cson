@@ -202,7 +202,7 @@ WHERE wu.`DelDate` IS NULL AND wu.`SecurityLevel` > 90\n
     'body': 'wtkEscapeStringForDB(\'$1\');'
   'Error Logging':
     'prefix': 'err'
-    'body': 'error_reporting(E_ALL | E_STRICT);\nini_set(\'display_errors\', 1);'
+    'body': 'error_reporting(E_ALL);\nini_set(\'display_errors\', 1);'
   'JS Init':
     'prefix': 'jsinit'
     'body': '$gloJsInit = \'${1}\';'

@@ -14,7 +14,7 @@ if (!isset($gloDebug)): // so calling page can override our global setting
 endif;
 // when set to 'Y' this will skip all emails and SMSing and will show debug info
 if ($gloDebug == 'Y'):
-    error_reporting(E_ALL | E_STRICT);
+    error_reporting(E_ALL);
     ini_set('display_errors', 1);
     $pgSQL = 'INSERT INTO `wtkDebug` (`DevNote`) VALUES (:DevNote)';
     $pgSqlFilter = array('DevNote' => $gloMyPage . ' called');
